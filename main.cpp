@@ -76,7 +76,7 @@ static void blackOutWindows(CScreenshareFrame* frame, Render::CRenderContext& ct
                               CRectPassElement::SRectData{
                                   .box           = box,
                                   .color         = Colors::BLACK,
-                                  .round         = dontRound ? 0 : (int)(w->presentation().rounding() * mon->m_scale),
+                                  .round         = dontRound ? Math::SCornerRadii(0) : w->presentation().rounding() * mon->m_scale,
                                   .roundingPower = dontRound ? 2.0f : w->presentation().roundingPower(),
                               },
                               box);
